@@ -1561,7 +1561,29 @@ nav a:hover,
   }
 }
 
-/* --- FIRST SYNTH --- */
+/* --- SOFTWARE / FIRST SYNTH --- */
+.page-first-synth,
+nav .software-nav {
+  --accent: #65f2c5;
+  --accent-hover: #a0ffdf;
+  --accent-glow: rgba(101, 242, 197, 0.16);
+  --accent-hot: rgba(101, 242, 197, 0.45);
+  --accent-soft: rgba(101, 242, 197, 0.14);
+}
+
+nav .software-nav {
+  color: var(--accent);
+}
+
+nav .software-nav:hover,
+nav .software-nav:focus-visible {
+  color: var(--accent-hover);
+}
+
+.page-first-synth .cta-primary {
+  color: #081b15;
+}
+
 .page-first-synth nav ul {
   flex-wrap: wrap;
   gap: 0.6rem clamp(1rem, 3vw, 2rem);
