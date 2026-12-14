@@ -1561,23 +1561,13 @@ nav a:hover,
   }
 }
 
-/* --- SOFTWARE / FIRST SYNTH --- */
-.page-first-synth,
-nav .software-nav {
+/* --- SOFTWARE / FIRSTSYNTH --- */
+.page-first-synth {
   --accent: #65f2c5;
   --accent-hover: #a0ffdf;
   --accent-glow: rgba(101, 242, 197, 0.16);
   --accent-hot: rgba(101, 242, 197, 0.45);
   --accent-soft: rgba(101, 242, 197, 0.14);
-}
-
-nav .software-nav {
-  color: var(--accent);
-}
-
-nav .software-nav:hover,
-nav .software-nav:focus-visible {
-  color: var(--accent-hover);
 }
 
 .page-first-synth .cta-primary {
@@ -1594,8 +1584,7 @@ nav .software-nav:focus-visible {
 }
 
 .synth-format,
-.synth-version,
-.synth-preview figcaption {
+.synth-version {
   color: var(--text-muted);
   font-size: 0.86rem;
 }
@@ -1614,7 +1603,8 @@ nav .software-nav:focus-visible {
   letter-spacing: -0.075em;
 }
 
-.synth-intro {
+.synth-intro,
+.synth-details {
   max-width: 37rem;
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.6;
@@ -1628,17 +1618,12 @@ nav .software-nav:focus-visible {
   margin: 1.5rem 0 0.65rem;
 }
 
-.synth-actions a:focus-visible,
-.synth-install a:focus-visible {
+.synth-actions a:focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 4px;
 }
 
 .synth-preview {
-  margin: 0;
-}
-
-.synth-preview img {
   display: block;
   width: 100%;
   height: auto;
@@ -1646,8 +1631,10 @@ nav .software-nav:focus-visible {
   border-radius: 0.75rem;
 }
 
-.synth-preview figcaption {
-  margin-top: 0.6rem;
+.synth-details {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .synth-install {
