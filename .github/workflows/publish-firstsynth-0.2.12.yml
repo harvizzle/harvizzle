@@ -1,0 +1,37 @@
+name: Publish FirstSynth 0.2.12
+
+on:
+  push:
+    branches:
+      - codex/firstsynth-release-0.2.12
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and publish the Windows ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=FirstSynth-0.2.12-Windows-x64.zip
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/git/blobs/88c95f71a3b35de5ef568550103c9d12dce01e0d" > "$archive"
+          printf '%s  %s\n' a604877be5480c40af0050ef91c79f8d0fe4eacf647eb86f6b955d52eda83fe1 "$archive" | sha256sum -c
+          cat > release-notes.md <<'NOTES'
+          FirstSynth 0.2.12 is a free VST3 instrument for 64-bit Windows.
+
+          - Finish includes an output spectrogram.
+          - Smart EQ adds low and high cuts.
+          - Sidechain adds Hold and Bend, and pattern editing has optional sixteenth-note snapping.
+
+          Extract the ZIP and copy the complete FirstSynth.vst3 folder into the Windows VST3 folder. See the [Software page](https://harvizzle.com/first-synth/) for the demo and FL Studio install steps.
+
+          Built from FirstSynth source commit 172a169.
+          NOTES
+          gh release create firstsynth-v0.2.12 "$archive" --repo "$GITHUB_REPOSITORY" \
+            --target f0fa12f196fa2739d8cd805bc2125b1cba05464e \
+            --title "FirstSynth 0.2.12 for Windows" --notes-file release-notes.md
