@@ -1634,12 +1634,6 @@ nav a:hover,
   background: #0a0a0a;
 }
 
-.synth-demo-note {
-  margin-top: 0.65rem;
-  color: var(--text-muted);
-  font-size: 0.86rem;
-}
-
 .synth-details {
   display: grid;
   gap: 1rem;
